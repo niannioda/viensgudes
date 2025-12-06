@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Landing Header</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+  body, html {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    background-color: #000;
+  }
+  .gradient-text {
+    background: linear-gradient(90deg, #a855f7, #723ff4);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .fade-in {
+    opacity: 0;
+    animation: fadeIn 1.5s forwards;
+  }
+  @keyframes fadeIn {
+    to { opacity: 1; }
+  }
+  .animate-wave {
+    display: inline-block;
+    animation: wave 1.5s infinite;
+    transform-origin: 70% 70%;
+  }
+  @keyframes wave {
+    0%, 60%, 100% { transform: rotate(0deg); }
+    20% { transform: rotate(20deg); }
+    40% { transform: rotate(-15deg); }
+  }
+  /* Carousel styles */
+  #carousel {
+    position: relative;
+    width: 100%;
+    max-width: 500px; /* limit carousel width */
+    height: 250px; /* smaller height */
+    overflow: hidden;
+    margin: 0 auto;
+    border-radius: 1rem;
+  }
+  #carousel img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: opacity 1s ease-in-out;
+    opacity: 0;
+  }
+  #carousel img.active {
+    opacity: 1;
+  }
+</style>
+</head>
+<body class="flex items-center justify-center min-h-screen text-center text-white font-sans px-4">
+
+<div class="space-y-6 fade-in w-full max-w-3xl">
+  <h2 class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl">Hi There! <span class="animate-wave">👋</span></h2>
+  <h1 class="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-bold gradient-text">
+    Joshua Gudes <br>
+    <span id="dynamic-text">Web Developer</span>
+  </h1>
+
+  <!-- Auto-scrolling Carousel -->
+  <div id="carousel" class="my-6 sm:my-8">
+    <img src="3.jpg" class="active" alt="Slide 1">
+    <img src="4.jpg" alt="Slide 2">
+    <img src="7.jpg" alt="Slide 3">
+    <img src="heading.jpg" alt="Slide 4">
+  </div>
+
+  <!-- Social Icons -->
+  <div class="flex justify-center space-x-6 text-xl sm:text-2xl md:text-3xl">
+    <a href="#" class="hover:text-red-500"><i class="fas fa-envelope"></i></a>
+    <a href="#" class="hover:text-red-500"><i class="fab fa-github"></i></a>
+    <a href="#" class="hover:text-red-500"><i class="fab fa-linkedin"></i></a>
+  </div>
+
+  <!-- Continue Button -->
+  <div class="mt-6 sm:mt-8">
+    <a href="portfolio.html" class="bg-red-500 px-6 py-3 sm:px-8 sm:py-4 rounded-lg text-lg sm:text-xl md:text-2xl hover:bg-red-600 transition">
+      Continue To Portfolio
+    </a>
+  </div>
+</div>
+
+<script>
+  // Dynamic text
+  const words = ["Web Developer", "Designer", "Frontend", "Gym"];
+  let index = 0;
+  const dynamicText = document.getElementById("dynamic-text");
+  setInterval(() => {
+    index = (index + 1) % words.length;
+    dynamicText.textContent = words[index];
+  }, 2000);
+
+  // Carousel auto-scroll
+  const slides = document.querySelectorAll("#carousel img");
+  let currentSlide = 0;
+  setInterval(() => {
+    slides[currentSlide].classList.remove("active");
+    currentSlide = (currentSlide + 1) % slides.length;
+    slides[currentSlide].classList.add("active");
+  }, 3000); // change slide every 3 seconds
+</script>
+
+</body>
+</html>
